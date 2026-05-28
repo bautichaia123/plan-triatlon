@@ -175,6 +175,8 @@
     scrollbar-width: none;
     max-width: 900px;
     margin: 0 auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
   }
 
   .phase-nav::-webkit-scrollbar { display: none; }
@@ -185,12 +187,13 @@
     border: 1px solid var(--border);
     color: var(--muted);
     border-radius: 8px;
-    padding: 10px 18px;
+    padding: 8px 14px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11px;
     cursor: pointer;
     transition: all 0.2s;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
   }
 
   .phase-btn.active, .phase-btn:hover {
