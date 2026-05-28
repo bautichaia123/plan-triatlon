@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Medio Ironman — Bautista</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #e8f400;
+    --accent2: #00d4ff;
+    --accent3: #ff4d6d;
+    --swim: #00d4ff;
+    --bike: #e8f400;
+    --run: #ff4d6d;
+    --rest: #4a4a6a;
+    --text: #f0f0f8;
+    --muted: #7070a0;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 60px 24px 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,244,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 12vw, 110px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-title span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.3s;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  .stat-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .stat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .stat-dot.swim { background: var(--swim); box-shadow: 0 0 8px var(--swim); }
+  .stat-dot.bike { background: var(--bike); box-shadow: 0 0 8px var(--bike); }
+  .stat-dot.run  { background: var(--run);  box-shadow: 0 0 8px var(--run); }
+
+  /* COUNTDOWN */
+  .countdown-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  .countdown-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .countdown-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .countdown-box {
+    text-align: center;
+  }
+
+  .countdown-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .countdown-unit {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .countdown-sep {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--border);
+    line-height: 1;
+  }
+
+  /* PHASE NAV */
+  .phase-nav {
+    padding: 32px 24px 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .phase-nav::-webkit-scrollbar { display: none; }
+
+  .phase-btn {
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .phase-btn.active, .phase-btn:hover {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* PHASE HEADER */
+  .phase-header {
+    margin: 32px 0 24px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .phase-number {
+    font-family: var(--font-display);
+    font-size: 90px;
+    line-height: 1;
+    color: var(--border);
+  }
+
+  .phase-info h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .phase-info p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .phase-goal {
+    margin-left: auto;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    max-width: 200px;
+    text-align: right;
+  }
+
+  /* WEEK CARDS */
+  .week-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .week-card:hover { border-color: rgba(232,244,0,0.3); }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .week-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .week-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+    width: 48px;
+  }
+
+  .week-meta h3 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .week-meta span {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  .week-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .pill.swim { background: rgba(0,212,255,0.15); color: var(--swim); border: 1px solid rgba(0,212,255,0.3); }
+  .pill.bike { background: rgba(232,244,0,0.12); color: var(--bike); border: 1px solid rgba(232,244,0,0.3); }
+  .pill.run  { background: rgba(255,77,109,0.15); color: var(--run); border: 1px solid rgba(255,77,109,0.3); }
+
+  .week-toggle {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.3s;
+  }
+
+  .week-toggle.open { transform: rotate(180deg); }
+
+  .week-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .week-body.open { display: block; }
+
+  /* DAY ROWS */
+  .day-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: start;
+  }
+
+  .day-row:last-child { border-bottom: none; }
+
+  .day-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+
+  .session-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .session-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+
+  .session-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .session-content {}
+
+  .session-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .session-detail {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .session-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+  }
+
+  .tag-z2 { background: rgba(0,255,100,0.1); color: #00ff64; }
+  .tag-force { background: rgba(255,150,0,0.1); color: #ffa040; }
+  .tag-key { background: rgba(232,244,0,0.1); color: var(--accent); }
+  .tag-rest { background: rgba(100,100,160,0.1); color: var(--muted); }
+
+  .rest-day {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    padding: 8px 0;
+  }
+
+  /* TIPS BOX */
+  .tips-box {
+    background: linear-gradient(135deg, rgba(232,244,0,0.05), rgba(0,212,255,0.05));
+    border: 1px solid rgba(232,244,0,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 28px;
+  }
+
+  .tips-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tips-list li {
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .tips-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .tips-list li strong { color: var(--text); }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    margin-top: 32px;
+  }
+
+  .progress-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .progress-item {
+    margin-bottom: 14px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .progress-values {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--surface);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .fill-swim { background: linear-gradient(90deg, var(--swim), #0090aa); }
+  .fill-bike { background: linear-gradient(90deg, var(--bike), #a0aa00); }
+  .fill-run  { background: linear-gradient(90deg, var(--run), #aa1133); }
+
+  /* ZONE GUIDE */
+  .zone-guide {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 24px;
+  }
+
+  .zone-guide h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+
+  .zone-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .zone-row:last-child { border-bottom: none; }
+
+  .zone-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    width: 60px;
+    text-align: center;
+  }
+
+  .z2t { background: rgba(0,255,100,0.15); color: #00ff64; }
+  .z3t { background: rgba(255,200,0,0.15); color: #ffc800; }
+  .z4t { background: rgba(255,100,0,0.15); color: #ff6400; }
+
+  .zone-desc { color: var(--muted); }
+  .zone-feel { color: var(--text); font-weight: 500; }
+
+  /* SESSION PROTOCOL CARD */
+  .session-protocol {
+    display: none;
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .session-protocol.open { display: block; }
+
+  .protocol-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    cursor: pointer;
+    background: rgba(232,244,0,0.08);
+    border: 1px solid rgba(232,244,0,0.2);
+    border-radius: 4px;
+    padding: 4px 10px;
+    transition: background 0.2s;
+  }
+  .protocol-toggle:hover { background: rgba(232,244,0,0.15); }
+  .protocol-toggle .pt-arrow { transition: transform 0.2s; }
+  .protocol-toggle.open .pt-arrow { transform: rotate(180deg); }
+
+  .protocol-step {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .protocol-step:last-child { border-bottom: none; }
+
+  .step-badge {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 3px 7px;
+    border-radius: 4px;
+    margin-top: 2px;
+    white-space: nowrap;
+    height: fit-content;
+  }
+  .badge-warm { background: rgba(0,212,255,0.1); color: var(--accent2); }
+  .badge-main { background: rgba(232,244,0,0.1); color: var(--accent); }
+  .badge-cool { background: rgba(100,100,160,0.15); color: #9090c0; }
+  .badge-check { background: rgba(0,255,100,0.1); color: #00ff64; }
+
+  .step-body {}
+  .step-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .step-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .step-time {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  /* CHECKLIST */
+  .checklist-section {
+    margin-top: 24px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 12px;
+  }
+
+  .check-item.done .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+  }
+
+  .check-text {
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .check-item.done .check-text {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer strong { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .day-row { grid-template-columns: 85px 1fr; gap: 8px; }
+    .hero-stats { gap: 10px; }
+    .phase-header { gap: 10px; }
+    .phase-number { font-size: 60px; }
+    .week-pills { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Plan de entrenamiento · Bautista</div>
+  <div class="hero-title">MEDIO<br><span>IRON</span>MAN</div>
+  <div class="hero-sub">Buenos Aires · 4 de octubre · Tu cumpleaños</div>
+  <div class="hero-stats">
+    <div class="stat-pill"><div class="stat-dot swim"></div>1.9 km natación</div>
+    <div class="stat-pill"><div class="stat-dot bike"></div>90 km bici</div>
+    <div class="stat-pill"><div class="stat-dot run"></div>21.1 km carrera</div>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-bar">
+  <div class="countdown-label">Días para la carrera</div>
+  <div class="countdown-boxes">
+    <div class="countdown-box">
+      <div class="countdown-num" id="cd-weeks">—</div>
+      <div class="countdown-unit">semanas</div>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-box">
+      <div class="countdown-num" id="cd-days">—</div>
+      <div class="countdown-unit">días</div>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-box">
+      <div class="countdown-num" id="cd-hours">—</div>
+      <div class="countdown-unit">horas</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE NAV -->
+<div class="phase-nav">
+  <button class="phase-btn active" onclick="showPhase(0)">FASE 1 · BASE</button>
+  <button class="phase-btn" onclick="showPhase(1)">FASE 2 · VOLUMEN</button>
+  <button class="phase-btn" onclick="showPhase(2)">FASE 3 · ESPECIFICIDAD</button>
+  <button class="phase-btn" onclick="showPhase(3)">FASE 4 · TAPER</button>
+  <button class="phase-btn" onclick="showPhase(4)">GUÍA DE ZONAS</button>
+  <button class="phase-btn" onclick="showPhase(5)">RECUPERACIÓN</button>
+  <button class="phase-btn" onclick="showPhase(6)">CHECKLIST</button>
+</div>
+
+<div class="main">
+
+  <!-- ===== PHASE 1 ===== -->
+  <div class="phase-content" id="phase-0">
+    <div class="phase-header">
+      <div class="phase-number">01</div>
+      <div class="phase-info">
+        <h2>BASE AERÓBICA</h2>
+        <p>Junio · Semanas 1 a 4</p>
+      </div>
+      <div class="phase-goal">
+        🎯 META<br>
+        Nadar 1.500m · Correr 30min · Bici 40km sin morir
+      </div>
+    </div>
+
+    <!-- SEMANA 1 -->
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num">S1</div>
+          <div class="week-meta">
+            <h3>Semana 1 — Activación</h3>
+            <span>2–8 junio · Primera semana real · Sin presión</span>
+          </div>
+        </div>
+        <div class="week-pills">
+          <span class="pill swim">Nat 2×</span>
+          <span class="pill bike">Bici 1×</span>
+          <span class="pill run">Trote 2×</span>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+
+        <div class="day-row">
+          <div class="day-label">Lunes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content">
+            <div class="session-name">Descanso total</div>
+            <div class="session-detail">Hospital + cursada hasta las 21hs. No hay nada que entrenar hoy — el descanso es parte del plan.</div>
+            <span class="session-tag tag-rest">DESCANSO</span>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Martes · 14-16hs</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content">
+            <div class="session-name">Natación EMDER — 900m · ~25 min</div>
+            <div class="session-detail">Primera sesión de la semana. Todo cómodo, sin apuro. Salís a las 16hs directo a cursar.</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">200m calentamiento muy suave</div>
+                <div class="step-desc">Libre o pecho, ritmo de paseo. Objetivo: despertar los hombros y elevar la temperatura corporal. ✓ Correcto: respirás cómodo, no falta el aire en ningún momento.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 15 min</span><div class="step-body">
+                <div class="step-title">5 × 100m con 20 segundos de descanso</div>
+                <div class="step-desc">100m = 4 largos de pileta de 25m. Parás en la pared 20 seg y repetís 5 veces. Ritmo: el que podés mantener igual en las 5 series. Técnica: intentá exhalar dentro del agua — cuando girás la cabeza para respirar, el aire debería salir solo.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 5 min</span><div class="step-body">
+                <div class="step-title">200m espalda o pecho muy suave</div>
+                <div class="step-desc">Espalda es ideal porque estira los hombros activamente. Al salir: rotá los hombros hacia atrás 10 veces. Después a cursar.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-check">✓ OK SI</span><div class="step-body">
+                <div class="step-title">Terminás sin estar destruido. Las 5 series se sienten similares entre sí.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Miércoles · 12hs</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content">
+            <div class="session-name">Natación EMDER — 900m · Foco en técnica</div>
+            <div class="session-detail">Post-hospital. Misma distancia que el martes pero hoy el foco es cómo nadás, no solo terminar.</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">200m libre — foco en cabeza neutra</div>
+                <div class="step-desc">Mientras calentás fijate: ¿tu cabeza mira el fondo de la pileta (correcto) o mirás adelante (incorrecto)? La cabeza neutra reduce la resistencia del agua notablemente.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 15 min</span><div class="step-body">
+                <div class="step-title">5 × 100m — Un foco técnico por cada dos series</div>
+                <div class="step-desc">Series 1-2: cabeza neutra mirando el fondo. Series 3-4: exhalá bajo el agua (soltá el aire mientras tenés la cara adentro). Serie 5: combiná las dos cosas. 20 seg de descanso entre series.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 5 min</span><div class="step-body">
+                <div class="step-title">200m suave + estiramientos de hombros</div>
+                <div class="step-desc">Al salir: rotación de hombros hacia atrás, estiramiento de tríceps y cruce de brazo al pecho. 20 seg cada uno.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-check">✓ OK SI</span><div class="step-body">
+                <div class="step-title">Notás alguna diferencia entre cuando te enfocás en la técnica y cuando no.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Jueves · 14-16hs · Costa</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content">
+            <div class="session-name">Trote suave — 20 minutos</div>
+            <div class="session-detail">Salís a la costa, corrés 20 min y vas directo a cursar. Ritmo de tortuga — el aburrimiento es señal de que estás bien.</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">3 min caminando + 2 min trote muy suave</div>
+                <div class="step-desc">No estirés en frío. Los estiramientos siempre van DESPUÉS de entrenar.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 20 min</span><div class="step-body">
+                <div class="step-title">Trote continuo — El test del habla</div>
+                <div class="step-desc">Si podés decir "estoy corriendo a ritmo de zona dos" sin cortarte, perfecto. Si falta el aire, bajá. Ritmo referencia: ~6'30''-7'00''/km sintiéndolo cómodo (como hoy). Zancada corta, pisada debajo del cuerpo. Brazos a 90°, relajados.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 3 min + estiramientos</span><div class="step-body">
+                <div class="step-title">3 min caminando + estiramientos completos (10 min)</div>
+                <div class="step-desc">Los 5 estiramientos de la sección RECUPERACIÓN: pantorrillas, cuádriceps, isquiotibiales, cadera en "4" y abrazo de rodillas. Después a cursar.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-check">✓ OK SI</span><div class="step-body">
+                <div class="step-title">Terminaste los 20 min corriendo. FC promedio del Watch: guardala como referencia base.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Viernes · Flexible</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">💪</div><div class="session-content">
+            <div class="session-name">Gym funcional — 45 min</div>
+            <div class="session-detail">Semana 1: rutina liviana. El cuerpo viene de 3 días de estímulo nuevo. No te mates.</div>
+            <span class="session-tag tag-z2">FUERZA</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">Movilidad general</div>
+                <div class="step-desc">Rotaciones de hombros, cadera y tobillos. Sin correr, sin saltar — solo mover las articulaciones.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">BLOQUE 1 · Core · 15 min</span><div class="step-body">
+                <div class="step-title">Plancha frontal 3×30 seg · Plancha lateral 3×20 seg cada lado · Dead bug 3×10</div>
+                <div class="step-desc">El core es lo más importante para el triatlón — postura en bici, eficiencia en carrera, estabilidad en natación. El dead bug: acostado boca arriba, brazos y piernas extendidos, bajás el brazo derecho y la pierna izquierda sin que la espalda baja despegue del piso. 60 seg descanso entre series.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">BLOQUE 2 · Tren superior · 15 min</span><div class="step-body">
+                <div class="step-title">Remo con mancuerna 3×12 · Curl de bíceps 3×12 · Press de hombro 3×10</div>
+                <div class="step-desc">Peso moderado — que puedas hacer las 12 reps sin que la forma se rompa. El remo y el press de hombro son los más importantes para la natación. El bíceps es el bíceps, bienvenido sea. 60 seg descanso entre series.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 5 min</span><div class="step-body">
+                <div class="step-title">Estiramientos de hombros y espalda</div>
+                <div class="step-desc">Cruce de brazo al pecho, tríceps detrás de la cabeza, gato-vaca en cuatro apoyos. 20 seg cada uno.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-check">✓ OK SI</span><div class="step-body">
+                <div class="step-title">Salís del gym cansado pero no destruido. Mañana es la bici larga.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Sábado · Mañana · Costa</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content">
+            <div class="session-name">BICI LARGA — 1 hora 15 min 🔑</div>
+            <div class="session-detail">La sesión más importante de la semana. Salís a la costa con la bici y pedaleás. Si tenés que saltear algo esta semana, que no sea esta.</div>
+            <span class="session-tag tag-key">🔑 SESIÓN CLAVE</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ANTES</span><div class="step-body">
+                <div class="step-title">30 min antes: comé y preparate</div>
+                <div class="step-desc">Banana, tostada con manteca de maní, o yogur. No salgas en ayunas. 1 botella de 500ml. Revisá presión de llantas, frenos y cadena.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 10 min</span><div class="step-body">
+                <div class="step-title">Primeros 10 minutos suavísimos</div>
+                <div class="step-desc">Marcha liviana, cadencia alta, terreno plano. No arranques fuerte aunque tengas ganas — los primeros 10 min activan los sistemas aeróbicos.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 55 min</span><div class="step-body">
+                <div class="step-title">Rodada constante — Zona 2 todo el tiempo</div>
+                <div class="step-desc">Zona 2 = podés hablar frases enteras sin cortarte. Si hay cuestas: bajá la marcha para mantener la misma intensidad. Cada 15 min: tomá un sorbo de agua aunque no tengas sed. A los 40 min: comé algo (banana, barra) — en la carrera tenés que comer en bici, empezá a practicarlo.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 10 min</span><div class="step-body">
+                <div class="step-title">Últimos 10 min suaves + estiramientos</div>
+                <div class="step-desc">Al bajar: caminá 5 min. Estiramientos completos con énfasis en cuádriceps, cadera y espalda baja.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-check">✓ OK SI</span><div class="step-body">
+                <div class="step-title">Llegás cansado pero sin destruirte. Podrías haber pedaleado 15 min más aunque no quisieras.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Domingo · Mañana · Costa</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content">
+            <div class="session-name">Trote ladrillo — 20 minutos</div>
+            <div class="session-detail">Salís a correr a la costa con las piernas cargadas por la bici del sábado. Esto entrena la transición bici→carrera del día de la carrera.</div>
+            <span class="session-tag tag-z2">ZONA 2 · LADRILLO</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">CUÁNDO</span><div class="step-body">
+                <div class="step-title">Dentro de las 2 horas después de la bici del sábado, o domingo a la mañana</div>
+                <div class="step-desc">No dejes pasar más de 24 horas. El ladrillo enseña al cuerpo a reclutar los músculos de carrera después de la bici.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 20 min</span><div class="step-body">
+                <div class="step-title">Trote suave — Zona 2 aunque las piernas protesten</div>
+                <div class="step-desc">Los primeros 5-8 min van a sentirse raros: piernas "duras", ritmo cortado. Es normal y es exactamente lo que entrenás. Empezá MUY despacio. Después de 8-10 min el cuerpo se adapta y empieza a fluir.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA</span><div class="step-body">
+                <div class="step-title">3 min caminando + estiramientos completos + nutrición</div>
+                <div class="step-desc">Hoy los estiramientos son los más importantes de la semana. Proteína + carbohidrato en los próximos 30 minutos.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-check">✓ OK SI</span><div class="step-body">
+                <div class="step-title">Terminaste los 20 min aunque las piernas estaban cargadas. Los últimos minutos se sentían mejor que los primeros.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEMANA 2 -->
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num">S2</div>
+          <div class="week-meta">
+            <h3>Semana 2 — Progresión</h3>
+            <span>9–15 junio · +10% volumen · Primera vez con dos bicis</span>
+          </div>
+        </div>
+        <div class="week-pills">
+          <span class="pill swim">Nat 2×</span>
+          <span class="pill bike">Bici 2×</span>
+          <span class="pill run">Trote 2×</span>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+
+        <div class="day-row">
+          <div class="day-label">Lunes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content">
+            <div class="session-name">Descanso total</div>
+            <div class="session-detail">Hospital + cursada. El descanso del lunes es sagrado — es lo que te permite entrenar bien el resto de la semana.</div>
+            <span class="session-tag tag-rest">DESCANSO</span>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Martes · 14-16hs</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content">
+            <div class="session-name">Natación — 1.000m · Rotación del cuerpo</div>
+            <div class="session-detail">100m más que la semana pasada. Foco técnico nuevo: la rotación del torso en cada brazada.</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">200m calentamiento</div>
+                <div class="step-desc">Desde el primer largo: ¿cabeza neutra? ¿Exhalás bajo el agua? Esta semana debería sentirse más natural que la pasada.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 18 min</span><div class="step-body">
+                <div class="step-title">6 × 100m con 20 segundos de descanso</div>
+                <div class="step-desc">Una serie más que S1. Foco nuevo: rotación del cuerpo. En crawl, cuando estirás el brazo adelante, el cuerpo gira levemente hacia ese lado — eso aumenta la potencia sin gastar más energía. El ritmo debe sentirse igual o más económico que S1, no más rápido.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 5 min</span><div class="step-body">
+                <div class="step-title">200m vuelta a la calma</div>
+                <div class="step-desc">Pecho o espalda. Al salir: rotá los hombros hacia atrás 10 veces. Después a cursar.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Miércoles · 12hs</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content">
+            <div class="session-name">Natación — 1.000m · Series más largas</div>
+            <div class="session-detail">4 series de 200m — menos paradas que la semana pasada. Enseña a mantener el ritmo sin apoyarte en el descanso.</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">200m calentamiento</div>
+                <div class="step-desc">Libre y suave. Foco en técnica desde el primer largo.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 15 min</span><div class="step-body">
+                <div class="step-title">4 × 200m con 30 segundos de descanso</div>
+                <div class="step-desc">200m = 8 largos sin parar. Si llegás al largo 6 agotado, aflojá el ritmo en los últimos 2 en vez de parar. Foco por series: Serie 1 cabeza neutra · Serie 2 exhalar bajo el agua · Serie 3 rotación del cuerpo · Serie 4 todo junto.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 5 min</span><div class="step-body">
+                <div class="step-title">200m suave + estiramientos de hombros</div>
+                <div class="step-desc">Estiramiento de tríceps y cruce de brazo al pecho. 20 seg cada uno.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Jueves · 14-16hs · Costa</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content">
+            <div class="session-name">Trote — 25 minutos · Con remate opcional</div>
+            <div class="session-detail">5 min más que S1. Si te sentís muy bien los últimos 5 min podés probar un poco más de ritmo (Z3).</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">3 min caminando + 2 min trote muy suave</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 20 min + 5 opcional</span><div class="step-body">
+                <div class="step-title">20 min Zona 2 + 5 min Zona 3 (solo si te sentís bien)</div>
+                <div class="step-desc">Minutos 0-20: ritmo conversacional, igual que S1 (~6'30''-7'00''/km). Minutos 20-25 OPCIONALES: Z3 = podés hablar pero cada frase te cuesta un poco. En el Watch la FC sube ~10-15 bpm sobre tu promedio de Z2. Si no te sentís bien, no lo hagas — 25 min en Z2 es perfectamente válido.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA</span><div class="step-body">
+                <div class="step-title">3-5 min caminando + estiramientos completos</div>
+                <div class="step-desc">Si hiciste el remate en Z3, caminá 5 min en vez de 3 para bajar la FC.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Viernes · Flexible</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">💪</div><div class="session-content">
+            <div class="session-name">Gym funcional — 45 min</div>
+            <div class="session-detail">Esta semana podés subir un poco el peso en los ejercicios que sentiste fáciles la semana pasada.</div>
+            <span class="session-tag tag-z2">FUERZA</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">Movilidad general</div>
+                <div class="step-desc">Rotaciones de hombros, cadera y tobillos.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">BLOQUE 1 · Core · 15 min</span><div class="step-body">
+                <div class="step-title">Plancha frontal 3×40 seg · Plancha lateral 3×25 seg · Dead bug 3×12</div>
+                <div class="step-desc">10 seg más de plancha que la semana pasada. Si la forma se rompe antes de los 40 seg, bajá a 30 — mejor corto y bien que largo y mal.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">BLOQUE 2 · Tren superior · 15 min</span><div class="step-body">
+                <div class="step-title">Remo con mancuerna 3×12 · Curl de bíceps 3×12 · Press de hombro 3×10 · Fondos en banco 3×10</div>
+                <div class="step-desc">Agregamos fondos en banco (tríceps + pecho). Sentate al borde de un banco, manos al costado, bajás y subís el cuerpo. Esta semana si S1 te resultó fácil, subí un poco el peso en remo y bíceps.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 5 min</span><div class="step-body">
+                <div class="step-title">Estiramientos de hombros y espalda</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-check">✓ OK SI</span><div class="step-body">
+                <div class="step-title">Mañana es la bici larga más exigente hasta ahora. Salís del gym trabajado pero no destruido.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Sábado · Mañana · Costa</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content">
+            <div class="session-name">BICI LARGA — 1 hora 30 min 🔑</div>
+            <div class="session-detail">~25-30km. Esta semana practicás alimentarte en movimiento — habilidad obligatoria para la carrera.</div>
+            <span class="session-tag tag-key">🔑 SESIÓN CLAVE</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ANTES</span><div class="step-body">
+                <div class="step-title">Preparación</div>
+                <div class="step-desc">Comida 30-60 min antes. 2 botellas de 500ml. Una banana o barra para comer a mitad del recorrido.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 10 min</span><div class="step-body">
+                <div class="step-title">Primeros 10 min muy suaves</div>
+                <div class="step-desc">Igual que S1. Marcha liviana, cadencia alta.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 70 min</span><div class="step-body">
+                <div class="step-title">Zona 2 continua + comida en ruta a los 40-45 min</div>
+                <div class="step-desc">Todo en Z2. Novedad: a los 40-45 min comé sin parar la bici. Soltá una mano, alcanzá la comida del bolsillo, comé en bocados pequeños, volvé a poner la mano. Parece tonto ahora pero el día de la carrera es indispensable. Hidratación: un sorbo cada 10-15 min.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 10 min</span><div class="step-body">
+                <div class="step-title">Últimos 10 min suaves + estiramientos</div>
+                <div class="step-desc">Al bajar: caminá 5 min. Estiramientos completos con énfasis en espalda baja y cadera.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Domingo · Mañana · Costa</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content">
+            <div class="session-name">Trote ladrillo — 20 minutos</div>
+            <div class="session-detail">Dentro de las 2 horas de la bici. Las piernas ya van aprendiendo la transición.</div>
+            <span class="session-tag tag-z2">ZONA 2 · LADRILLO</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 20 min</span><div class="step-body">
+                <div class="step-title">Trote suave continuo — Zona 2</div>
+                <div class="step-desc">Mismo protocolo S1. Comparalo: ¿las piernas se adaptaron más rápido que la semana pasada? ¿El período de transición duró menos? Ese es el progreso real. Sin remates ni acelerones.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA</span><div class="step-body">
+                <div class="step-title">Estiramientos obligatorios + nutrición post-entreno</div>
+                <div class="step-desc">Proteína + carbohidrato en los próximos 30 minutos.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num">S3</div>
+          <div class="week-meta">
+            <h3>Semana 3 — Consolidación</h3>
+            <span>16–22 junio · Primera vez con 300m y cambios de ritmo en bici</span>
+          </div>
+        </div>
+        <div class="week-pills">
+          <span class="pill swim">Nat 2×</span>
+          <span class="pill bike">Bici 2×</span>
+          <span class="pill run">Trote 2×</span>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row">
+          <div class="day-label">Lunes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content">
+            <div class="session-name">Natación — 1.100m · Primera vez con 300m seguidos</div>
+            <div class="session-detail">300m seguidos es un hito psicológico importante. La primera vez que lo cruzás sin parar lo vas a recordar.</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">200m calentamiento</div>
+                <div class="step-desc">Activá los 3 focos técnicos: cabeza neutra, exhalación bajo el agua, rotación del cuerpo.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 18 min</span><div class="step-body">
+                <div class="step-title">3 × 300m con 40 segundos de descanso</div>
+                <div class="step-desc">300m = 12 largos de 25m. La clave es el manejo del ritmo: la gran mayoría de principiantes van rápido los primeros 100m y se destruyen en los últimos 200m. Estrategia: los primeros 100m "fácil", los segundos "controlado", los últimos "aguantás el ritmo". Si llegás al final de las 3 series sin haberte parado, es un hito real.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 5 min</span><div class="step-body">
+                <div class="step-title">200m vuelta a la calma</div>
+                <div class="step-desc">Pecho o espalda muy suave. Estiramientos de hombros al salir.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Martes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content">
+            <div class="session-name">Bici — 55 min con intervalos Zona 3</div>
+            <div class="session-detail">Primera vez que el plan te pide ir más allá de Z2. Son solo 8 minutos en Z3, pero marca un cambio.</div>
+            <span class="session-tag tag-z2">ZONA 2/3</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 10 min</span><div class="step-body">
+                <div class="step-title">10 minutos calentamiento — obligatorio hoy</div>
+                <div class="step-desc">Hoy es especialmente importante no saltear el calentamiento porque vas a hacer Z3. Marcha liviana, plano, cadencia alta.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 35 min</span><div class="step-body">
+                <div class="step-title">15 min Z2 → 4 × (2 min Z3 + 2 min Z2 suave)</div>
+                <div class="step-desc">Primeros 15 min en Z2 puro. Luego 4 intervalos: 2 min apretando (Z3) + 2 min recuperando (Z2 suave). Z3 en bici: subís una marcha, apretás un poco más, podés hablar pero te cuesta — como si tuvieras que pensar antes de cada frase. En el Watch: FC sube ~10-15 bpm sobre tu Z2. Si los 2 min se sienten imposibles, reducí a 1.5 min — mejor hacerlos bien que aguantar mal.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 10 min</span><div class="step-body">
+                <div class="step-title">10 minutos muy suaves</div>
+                <div class="step-desc">Después de intervalos el cuerpo necesita más tiempo para bajar. Estiramientos completos al terminar, especialmente cuádriceps y cadera.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Miércoles</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content">
+            <div class="session-name">Natación — 1.100m · 500m continuos</div>
+            <div class="session-detail">El gran desafío de la semana. 500m seguidos sin parar. Si no llegás, 2×250m está perfecto.</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">200m calentamiento — empezá más despacio de lo normal</div>
+                <div class="step-desc">Hoy el bloque principal es largo. Necesitás reservas.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 15-18 min</span><div class="step-body">
+                <div class="step-title">1 × 500m (o 2 × 250m si no llegás)</div>
+                <div class="step-desc">500m = 20 largos. Estrategia: largos 1-4 muy suave. Largos 5-12 ritmo sostenible. Largos 13-20 aguantás lo que diste. Si a los 300m no podés continuar: pará 20 seg en la pared y terminá los 200m restantes. Si no llegaste: 2×250m con 30 seg descanso. La semana que viene lo intentás de nuevo.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 5 min</span><div class="step-body">
+                <div class="step-title">200m muy suave</div>
+                <div class="step-desc">Si llegaste a los 500m sin parar: es el primer hito técnico del plan.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Jueves</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content">
+            <div class="session-name">Trote — 30 minutos · Primer hito real</div>
+            <div class="session-detail">30 minutos continuos es el objetivo de la Fase 1 en carrera. Si llegás hoy, lo tenés antes de tiempo.</div>
+            <span class="session-tag tag-z2">ZONA 2</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 5 min</span><div class="step-body">
+                <div class="step-title">3 min caminando + 2 min trote muy suave</div>
+                <div class="step-desc">Truco psicológico: pensá en 3 bloques de 10 minutos, no en 30 minutos seguidos.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 30 min</span><div class="step-body">
+                <div class="step-title">30 minutos continuos — Zona 2</div>
+                <div class="step-desc">Ritmo de tortuga. Test del habla todo el tiempo. Si tenés que caminar 1 min a la mitad, no es el fin del mundo — caminá, recuperate, volvé a trotar. Minuto 10: ¿bien? Seguí igual. Minuto 20: si llegaste acá en Z2, el minuto 30 es solo resistencia mental.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 3 min + estiramientos</span><div class="step-body">
+                <div class="step-title">3 min caminando + estiramientos completos</div>
+                <div class="step-desc">Si llegaste a los 30 min corriendo: primer gran hito del plan. Estiramientos completos, especialmente pantorrillas e isquiotibiales.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Viernes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content">
+            <div class="session-name">Descanso</div>
+            <div class="session-detail">El cuerpo se adapta mientras dormís, no mientras entrenás.</div>
+            <span class="session-tag tag-rest">DESCANSO</span>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Sábado</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content">
+            <div class="session-name">BICI LARGA — 1 hora 45 min 🔑</div>
+            <div class="session-detail">~30-35km. Esta semana comés DOS veces en ruta. Practicás comer en movimiento en serio.</div>
+            <span class="session-tag tag-key">🔑 SESIÓN CLAVE</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-warm">ANTES</span><div class="step-body">
+                <div class="step-title">Preparación</div>
+                <div class="step-desc">Comida 45-60 min antes. 2 botellas de 500ml. 1 barra de cereal + 1 banana para comer en ruta — una a los 35 min, otra a los 70 min.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-warm">ENTRADA · 10 min</span><div class="step-body">
+                <div class="step-title">10 min muy suaves</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 85 min</span><div class="step-body">
+                <div class="step-title">Zona 2 todo el tiempo + 2 comidas en ruta</div>
+                <div class="step-desc">Z2 todo el tiempo. A los 35 min: primer comida en movimiento. A los 70 min: segunda. Si no te sentís cómodo comiendo en movimiento, pará brevemente en lugar seguro. Con las semanas lo dominás. Hidratación: un sorbo cada 10-15 min. A los 90 min el cuerpo empieza a necesitar glucosa aunque no lo notes.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA · 10 min</span><div class="step-body">
+                <div class="step-title">10 min suaves + estiramientos extendidos</div>
+                <div class="step-desc">Después de 1h45: estiramientos completos + 10-15 min de piernas elevadas contra la pared (ver sección RECUPERACIÓN).</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Domingo</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content">
+            <div class="session-name">Trote ladrillo — 25 minutos</div>
+            <div class="session-detail">5 min más que la semana pasada. Las piernas ya empiezan a conocer la transición.</div>
+            <span class="session-tag tag-z2">ZONA 2 · LADRILLO</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-main">PRINCIPAL · 25 min</span><div class="step-body">
+                <div class="step-title">Trote continuo post-bici — Z2</div>
+                <div class="step-desc">Dentro de las 2 horas de la bici. Comparalo con S1 y S2: ¿el período de transición duró menos? ¿Las piernas se adaptaron más rápido? Ese es el progreso que buscamos. 25 min en Z2, sin remates.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA</span><div class="step-body">
+                <div class="step-title">Estiramientos completos + nutrición post-entreno</div>
+                <div class="step-desc">Fin de la semana más exigente hasta ahora. Proteína + carb en 30 min. Piernas elevadas si podés.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMANA 4 — RECUPERACIÓN -->
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num">S4</div>
+          <div class="week-meta">
+            <h3>Semana 4 — Recuperación activa</h3>
+            <span>23–29 junio · Bajá el volumen 30% · El cuerpo consolida lo aprendido</span>
+          </div>
+        </div>
+        <div class="week-pills">
+          <span class="pill swim">Nat 2×</span>
+          <span class="pill bike">Bici 1×</span>
+          <span class="pill run">Trote 1×</span>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="tips-box" style="margin-bottom:16px; border-color: rgba(0,212,255,0.3);">
+          <div class="tips-title" style="color:var(--accent2)">💡 POR QUÉ ESTA SEMANA IMPORTA TANTO</div>
+          <ul class="tips-list">
+            <li>La semana de recuperación es semana de <strong>adaptación</strong>. Tu cuerpo procesa el estrés de las últimas 3 semanas y se hace más fuerte. Si entrenás fuerte esta semana, interrumpís ese proceso.</li>
+          </ul>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Lunes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content">
+            <div class="session-name">Natación suave — 800m · Sin estructura</div>
+            <div class="session-detail">Hacé el estilo que más disfrutás. Mover el cuerpo sin fatigarlo.</div>
+            <span class="session-tag tag-rest">RECUPERACIÓN</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-main">SESIÓN · 20-25 min</span><div class="step-body">
+                <div class="step-title">800m sin estructura — Lo que salga</div>
+                <div class="step-desc">No hay series, no hay objetivo de ritmo. 800m continuos muy suaves, o 4×200m con los descansos que quieras, o mezclar estilos. Lo que elijas, el ritmo debe ser notablemente más suave que las semanas anteriores. Si en algún punto sentís que te estás esforzando, aflojá.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Martes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content">
+            <div class="session-name">Descanso total o caminata máximo 30 min</div>
+            <span class="session-tag tag-rest">DESCANSO</span>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Miércoles</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content">
+            <div class="session-name">Natación — 1.000m muy suave</div>
+            <div class="session-detail">Si te sentís bien, 1.000m continuos a ritmo tranquilo. Si no, 800m alcanza.</div>
+            <span class="session-tag tag-rest">RECUPERACIÓN</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-main">SESIÓN · 25-30 min</span><div class="step-body">
+                <div class="step-title">1.000m continuos a ritmo de paseo</div>
+                <div class="step-desc">Sin técnica específica esta semana — solo disfrutá el agua. Si a los 500m te sentís bien, seguí hasta los 1.000m. Si en algún punto sentís cansancio real, pará y salí. Esta semana el criterio es "cómo me siento", no "cuántos metros hago".</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Jueves</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content">
+            <div class="session-name">Trote suave — 20 minutos · Evaluación</div>
+            <div class="session-detail">Usalo para evaluar cómo se siente el cuerpo después de 3 semanas.</div>
+            <span class="session-tag tag-rest">RECUPERACIÓN</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-main">SESIÓN · 20 min</span><div class="step-body">
+                <div class="step-title">20 min en Z2 — Checklist mental mientras corrés</div>
+                <div class="step-desc">¿Algún dolor muscular que persiste? → Normal. ¿Dolor articular (rodilla, cadera, tobillo)? → Hay que verlo antes de la Fase 2. ¿La respiración a este ritmo se siente más fácil que en S1? → Sí debería. ¿Las piernas responden bien? → Deberían sentirse "livianas" comparado con el domingo de S3. Las respuestas determinan cómo entrar a la Fase 2.</div>
+              </div></div>
+              <div class="protocol-step"><span class="step-badge badge-cool">VUELTA</span><div class="step-body">
+                <div class="step-title">Estiramientos completos — con calma esta semana</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Viernes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content">
+            <div class="session-name">Descanso total</div>
+            <div class="session-detail">Nada. Sueño, comer bien, hidratarse. Mañana última bici de la Fase 1.</div>
+            <span class="session-tag tag-rest">DESCANSO</span>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Sábado</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content">
+            <div class="session-name">Bici tranquila — 1 hora</div>
+            <div class="session-detail">Paseo con bici. Sin estructura, sin esfuerzo. Disfrutalo.</div>
+            <span class="session-tag tag-rest">RECUPERACIÓN</span>
+            <div class="protocol-toggle" onclick="toggleProtocol(this)">▼ VER PROTOCOLO COMPLETO</div>
+            <div class="session-protocol">
+              <div class="protocol-step"><span class="step-badge badge-main">SESIÓN · 60 min</span><div class="step-body">
+                <div class="step-title">Zona 1 — Más suave que Zona 2. FC notablemente menor que las semanas anteriores.</div>
+                <div class="step-desc">No hay intervalos de Z3 esta semana. Andá por donde quieras. Si llegás al min 45 y te sentís bien, podés extender hasta 75 min. Pero no más — el cuerpo necesita descanso más que kilómetros esta semana.</div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Domingo</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content">
+            <div class="session-name">Descanso total — Fin de la Fase 1</div>
+            <div class="session-detail">La semana que viene empieza la Fase 2 y se pone más serio. Descansá, comé bien, dormí.</div>
+            <span class="session-tag tag-rest">DESCANSO</span>
+          </div></div></div>
+        </div>
+
+        <div class="tips-box" style="margin-top:16px">
+          <div class="tips-title">✅ METAS DE LA FASE 1</div>
+          <ul class="tips-list">
+            <li><strong>Natación:</strong> 500m seguidos sin parar (mínimo) · 1.000m continuos (ideal)</li>
+            <li><strong>Bici:</strong> Completar 1h45 en la bici de montaña en Z2 sin destruirte al final</li>
+            <li><strong>Carrera:</strong> Trotar 30 minutos seguidos sin caminar</li>
+            <li><strong>Ladrillo:</strong> Completar el trote post-bici sin que la transición te mate</li>
+            <li><strong>General:</strong> Llegás a la S5 sin dolor articular y con la rutina establecida</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="tips-box">
+      <div class="tips-title">⚡ REGLAS DE LA FASE 1</div>
+      <ul class="tips-list">
+        <li><strong>Todo en Zona 2:</strong> Si llegás al hospital cansado, estás yendo muy fuerte. La zona 2 es cómoda, podés hablar frases enteras.</li>
+        <li><strong>El sábado es sagrado:</strong> Es la sesión que más importa. Si tenés que saltear algo en la semana, que no sea la bici del sábado.</li>
+        <li><strong>No aumentes más del 10%:</strong> La lesión es el único enemigo real. Mejor llegar lento que no llegar.</li>
+        <li><strong>Comé antes de entrenar:</strong> Nunca en ayunas cuando el entreno dura más de 45 min.</li>
+        <li><strong>Hidratación:</strong> 500ml de agua por cada hora de entrenamiento mínimo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== PHASE 2 ===== -->
+  <div class="phase-content" id="phase-1" style="display:none">
+    <div class="phase-header">
+      <div class="phase-number">02</div>
+      <div class="phase-info">
+        <h2>VOLUMEN</h2>
+        <p>Julio · Semanas 5 a 8</p>
+      </div>
+      <div class="phase-goal">
+        🎯 META<br>
+        Nadar 1.700m · Correr 45min · Bici 60km
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num">S5</div>
+          <div class="week-meta">
+            <h3>Semana 5 — Subimos una marcha</h3>
+            <span>30 jun – 6 jul · Más volumen, misma Zona 2</span>
+          </div>
+        </div>
+        <div class="week-pills">
+          <span class="pill swim">Nat 2×</span>
+          <span class="pill bike">Bici 2×</span>
+          <span class="pill run">Trote 2×</span>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row">
+          <div class="day-label">Lunes</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🏊</div>
+              <div class="session-content">
+                <div class="session-name">Natación — 1.200m</div>
+                <div class="session-detail">200m cal · 2×400m con 45 seg descanso · 200m vuelta calma. Los 400m seguidos son el nuevo reto de la semana.</div>
+                <span class="session-tag tag-z2">ZONA 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Martes</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🚴</div>
+              <div class="session-content">
+                <div class="session-name">Bici — 1 hora</div>
+                <div class="session-detail">Primera sesión de bici entre semana de 1 hora. Zona 2. Si podés, elegí una ruta con algo de desnivel suave.</div>
+                <span class="session-tag tag-z2">ZONA 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Miércoles</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🏊</div>
+              <div class="session-content">
+                <div class="session-name">Natación — 1.200m</div>
+                <div class="session-detail">Probá 1×800m continuo. Si no podés, 2×400m. El objetivo es nadar largo.</div>
+                <span class="session-tag tag-z2">ZONA 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Jueves</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🏃</div>
+              <div class="session-content">
+                <div class="session-name">Trote — 35 minutos</div>
+                <div class="session-detail">Zona 2. Los últimos 5 min a ritmo un poco más vivo si te sentís bien.</div>
+                <span class="session-tag tag-z2">ZONA 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Sábado</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🚴</div>
+              <div class="session-content">
+                <div class="session-name">BICI LARGA — 2 horas</div>
+                <div class="session-detail">~35–40km. Llevá 2 botellas y 2 barras. Comé cada 45 min aunque no tengas hambre. Empezá a pensar en la nutrición como parte del entrenamiento.</div>
+                <span class="session-tag tag-key">🔑 CLAVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Domingo</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🏃</div>
+              <div class="session-content">
+                <div class="session-name">Trote ladrillo — 25–30 min</div>
+                <div class="session-detail">Post bici del sábado. Zona 2 muy suave.</div>
+                <span class="session-tag tag-z2">ZONA 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num">S6</div>
+          <div class="week-meta">
+            <h3>Semana 6 — Consolidación media</h3>
+            <span>7–13 jul</span>
+          </div>
+        </div>
+        <div class="week-pills">
+          <span class="pill swim">Nat 2×</span>
+          <span class="pill bike">Bici 2×</span>
+          <span class="pill run">Trote 2×</span>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.300m</div><div class="session-detail">Cal 200 · 3×300m descansando 30 seg · 200m vuelta calma. Intentá mantener el mismo ritmo en los 3 bloques.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Martes</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici — 1h 10min con trabajo de cadencia</div><div class="session-detail">50 min Zona 2 + 4×3 min pedaleando más rápido (cadencia alta, menos fuerza) con 2 min normal entre c/u. Mejora la eficiencia en la bici.</div><span class="session-tag tag-z2">ZONA 2/3</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Miércoles</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.300m</div><div class="session-detail">Probá 1×1000m continuo. Si no llegás, parás a los 700–800m y terminás suave. Este es el test real de esta fase.</div><span class="session-tag tag-key">🔑 TEST</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Jueves</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote — 40 minutos</div><div class="session-detail">Zona 2. Si llegás al minuto 30 cómodo, los últimos 10 podés ir a Zona 3 (te cuesta hablar, pero podés).</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">BICI LARGA — 2h 15min</div><div class="session-detail">~40–45km. Zona 2. Nutrición: cada 45 min comés algo. Hidratación constante. Empezá a notar si tenés zonas del cuerpo que te molestan (espalda baja, cuello, rodillas).</div><span class="session-tag tag-key">🔑 CLAVE</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Domingo</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote ladrillo — 30 min</div><div class="session-detail">Post bici. Zona 2. Cada semana esto se va a sentir mejor.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num">S7</div>
+          <div class="week-meta">
+            <h3>Semana 7 — Pico de volumen fase 2</h3>
+            <span>14–20 jul</span>
+          </div>
+        </div>
+        <div class="week-pills">
+          <span class="pill swim">Nat 2×</span>
+          <span class="pill bike">Bici 2×</span>
+          <span class="pill run">Trote 2×</span>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.500m</div><div class="session-detail">Cal 200 · 1×1000m continuo · 300m vuelta calma. Si el 1000 sale bien, ya casi tenés la distancia de carrera.</div><span class="session-tag tag-key">🔑 HITO</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Martes</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici — 1h 15min</div><div class="session-detail">Zona 2 la mayor parte. Los últimos 15 min: 5×2 min a Zona 3/4 con 1 min suave entre cada uno. Primer trabajo de alta intensidad en bici.</div><span class="session-tag tag-z2">ZONA 2/4</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Miércoles</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.500m</div><div class="session-detail">2×600m con 1 min descanso. O 1×1200m si te animás. Zona 2.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Jueves</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote — 45 minutos</div><div class="session-detail">Zona 2. Si llegás al 40 bien, los últimos 5 a Zona 3. Este es el hito de carrera de la Fase 2.</div><span class="session-tag tag-key">🔑 HITO</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">BICI LARGA — 2h 30min</div><div class="session-detail">~45–50km. Ya estamos en la mitad de la distancia de carrera. Zona 2. Practica la posición: manos en el manubrio, espalda baja pero no encorvada, mirada al frente.</div><span class="session-tag tag-key">🔑 CLAVE</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Domingo</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote ladrillo — 35 min</div><div class="session-detail">Post bici del sábado. Zona 2. Ya estás corriendo 35 min después de 2h30 en bici. Eso es entrenamiento de Ironman.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num">S8</div>
+          <div class="week-meta">
+            <h3>Semana 8 — Recuperación activa</h3>
+            <span>21–27 jul · Bajá el volumen 30%</span>
+          </div>
+        </div>
+        <div class="week-pills">
+          <span class="pill swim">Nat 1×</span>
+          <span class="pill bike">Bici 1×</span>
+          <span class="pill run">Trote 1×</span>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación suave — 1.000m</div><div class="session-detail">Sin exigirte. Técnica y descanso.</div><span class="session-tag tag-rest">RECUPERACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Miércoles</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote suave — 25 min</div><div class="session-detail">Zona 2 muy cómodo.</div><span class="session-tag tag-rest">RECUPERACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici tranquila — 1h 15min</div><div class="session-detail">Paseo. Zona 1. Disfrutalo. La semana que viene empieza la Fase 3, la más seria.</div><span class="session-tag tag-rest">RECUPERACIÓN</span></div></div></div></div>
+
+        <div class="tips-box" style="margin-top:16px">
+          <div class="tips-title">✅ METAS DE LA FASE 2</div>
+          <ul class="tips-list">
+            <li><strong>Natación:</strong> 1.500m seguido sin parar ✓</li>
+            <li><strong>Bici:</strong> 2h30 en bici de montaña ✓</li>
+            <li><strong>Carrera:</strong> 45 minutos sin parar ✓</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PHASE 3 ===== -->
+  <div class="phase-content" id="phase-2" style="display:none">
+    <div class="phase-header">
+      <div class="phase-number">03</div>
+      <div class="phase-info">
+        <h2>ESPECIFICIDAD</h2>
+        <p>Agosto – inicio septiembre · Semanas 9 a 12</p>
+      </div>
+      <div class="phase-goal">
+        🎯 META<br>
+        Nadar 1.900m · Correr 1h15 · Bici 75km
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title"><div class="week-num">S9</div><div class="week-meta"><h3>Semana 9 — Distancias de carrera</h3><span>28 jul – 3 ago</span></div></div>
+        <div class="week-pills"><span class="pill swim">Nat 2×</span><span class="pill bike">Bici 2×</span><span class="pill run">Trote 2×</span></div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.700m</div><div class="session-detail">Cal 200 · 1×1300m continuo · 200m vuelta calma. Zona 2. Ya casi llegás a la distancia del Medio Ironman.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Martes</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici — 1h 30min</div><div class="session-detail">45 min Zona 2 + 6×3 min Zona 3/4 + 15 min vuelta calma. Trabajo de calidad.</div><span class="session-tag tag-z2">ZONA 2/4</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Miércoles</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.700m</div><div class="session-detail">2×700m con 1 min de descanso. Zona 2.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Jueves</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote — 55 minutos</div><div class="session-detail">Zona 2. Si podés, los últimos 10 min a Zona 3. Estás llegando a los 5km corriendo, eso es real.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">BICI LARGA — 3 horas</div><div class="session-detail">~55–65km. Zona 2. Nutrición cada 40 min. Hidratación constante. Esta es la distancia más larga que vas a hacer en el entrenamiento. Celebrá cuando terminés.</div><span class="session-tag tag-key">🔑 CLAVE</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Domingo</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote ladrillo — 40 min</div><div class="session-detail">Post bici. Zona 2. Cada vez más fácil.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title"><div class="week-num">S10</div><div class="week-meta"><h3>Semana 10 — Pico máximo</h3><span>4–10 ago</span></div></div>
+        <div class="week-pills"><span class="pill swim">Nat 2×</span><span class="pill bike">Bici 2×</span><span class="pill run">Trote 2×</span></div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.900m 🏆</div><div class="session-detail">Cal 200 · 1×1500m continuo · 200m vuelta calma. Esta es la distancia de carrera. Zona 2. No importa el tiempo. Solo terminala.</div><span class="session-tag tag-key">🏆 DISTANCIA CARRERA</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Martes</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici — 1h 30min de calidad</div><div class="session-detail">30 min Zona 2 + 4×5 min Zona 4 + 20 min vuelta calma. Esto simula los momentos duros de la carrera.</div><span class="session-tag tag-z2">ZONA 2/4</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Miércoles</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.800m</div><div class="session-detail">2×800m con 90 seg descanso. Zona 2. Después del hito del lunes, consolidación.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Jueves</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote — 1 hora 🏆</div><div class="session-detail">Primera hora corrida sin parar. Zona 2. Ritmo de tortuga. El objetivo es 60 minutos en movimiento.</div><span class="session-tag tag-key">🏆 PRIMER HORA</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">BICI LARGA — 3h 15min</div><div class="session-detail">~65–75km. El pico máximo de volumen en bici. Zona 2. Nutrición y hidratación perfecta. Empezá a pensar en el equipo que vas a usar el día de la carrera.</div><span class="session-tag tag-key">🔑 CLAVE</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Domingo</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote ladrillo — 40 min</div><div class="session-detail">Post bici. Zona 2. Ya estás corriendo 40 min después de 3h en bici. Eso es impresionante.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title"><div class="week-num">S11</div><div class="week-meta"><h3>Semana 11 — Simulación de carrera</h3><span>11–17 ago</span></div></div>
+        <div class="week-pills"><span class="pill swim">Nat 2×</span><span class="pill bike">Bici 2×</span><span class="pill run">Trote 2×</span></div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.900m</div><div class="session-detail">Intentá hacerla más parecida a la carrera: sin parar, con gente alrededor si podés, con anteojos de carrera. Esta es tu "práctica de largada".</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Martes</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici — 1h 15min con esfuerzo sostenido</div><div class="session-detail">20 min calentamiento + 45 min Zona 3 sostenido + 10 min bajada. Simula el ritmo que vas a tener en la carrera.</div><span class="session-tag tag-z2">ZONA 3</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Miércoles</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.500m suave</div><div class="session-detail">Recuperación. Zona 2 muy cómodo.</div><span class="session-tag tag-rest">RECUPERACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Jueves</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote — 1h 15min 🏆</div><div class="session-detail">El trote más largo del plan. Zona 2 todo. Llevá agua. Comé algo antes. Esto es lo más cerca que vas a estar de los 21km en entrenamiento.</div><span class="session-tag tag-key">🏆 MÁXIMO</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">BICI — 2h 30min + Trote 45 min</div><div class="session-detail">El día de simulación de carrera. Bici 2h30 Zona 2 → transición → trote 45 min. Esto se llama "ladrillo largo". Es la sesión más importante de todo el plan.</div><span class="session-tag tag-key">🏆 SIMULACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Domingo</div><div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content"><div class="session-name">Descanso total</div><div class="session-detail">Te lo ganaste. Come bien, dormí, estirá. La semana que viene es la última dura antes del taper.</div><span class="session-tag tag-rest">DESCANSO</span></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title"><div class="week-num">S12</div><div class="week-meta"><h3>Semana 12 — Recuperación antes del taper</h3><span>18–24 ago</span></div></div>
+        <div class="week-pills"><span class="pill swim">Nat 1×</span><span class="pill bike">Bici 1×</span><span class="pill run">Trote 1×</span></div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes–Miérc</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación suave — 1.200m</div><div class="session-detail">Una sola sesión. Técnica y descanso. Nada de forzar.</div><span class="session-tag tag-rest">RECUPERACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Jueves</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote suave — 30 min</div><div class="session-detail">Zona 1/2. Mantenimiento. Nada más.</div><span class="session-tag tag-rest">RECUPERACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici tranquila — 1h 30min</div><div class="session-detail">Paseo. Zona 1. Ya hiciste lo más duro. Ahora el cuerpo necesita consolidar todo.</div><span class="session-tag tag-rest">RECUPERACIÓN</span></div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PHASE 4 ===== -->
+  <div class="phase-content" id="phase-3" style="display:none">
+    <div class="phase-header">
+      <div class="phase-number">04</div>
+      <div class="phase-info">
+        <h2>TAPER</h2>
+        <p>Septiembre → 4 octubre</p>
+      </div>
+      <div class="phase-goal">
+        🎯 META<br>
+        Llegar fresco, sin lesiones, con confianza
+      </div>
+    </div>
+
+    <div class="tips-box" style="margin-bottom:24px">
+      <div class="tips-title">⚠️ QUÉ ES EL TAPER (MUY IMPORTANTE)</div>
+      <ul class="tips-list">
+        <li><strong>El taper no es holgazanear.</strong> Es la fase donde el cuerpo absorbe TODO el entrenamiento. Si seguís entrenando fuerte, llegás cansado a la carrera.</li>
+        <li><strong>Vas a sentirte raro:</strong> Pesado, lento, sin ritmo. Eso es normal. Es el cuerpo acumulando energía. No hagas nada extra para "compensar".</li>
+        <li><strong>Reducís el volumen 50%</strong> pero mantenés algo de intensidad para no "enfriarte".</li>
+        <li><strong>La carrera se gana en el taper.</strong> Muchos atletas arruinan meses de trabajo entrenando de más en estas semanas.</li>
+      </ul>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title"><div class="week-num">S13</div><div class="week-meta"><h3>Semana 13 — Inicio del taper</h3><span>25–31 ago</span></div></div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 1.500m</div><div class="session-detail">Cal 300 · 3×300m con 30 seg · 300m calma. Algo de intensidad controlada.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Miércoles</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote — 45 min</div><div class="session-detail">Zona 2. Puede incluir 2×5 min a Zona 3 para no perder el ritmo.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici — 1h 45min</div><div class="session-detail">Zona 2. Ya no hacemos bici largas. El cuerpo ya sabe lo que tiene que hacer.</div><span class="session-tag tag-z2">ZONA 2</span></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title"><div class="week-num">S14-15</div><div class="week-meta"><h3>Semanas 14 y 15 — Taper profundo</h3><span>1–14 sep</span></div></div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Cada semana</div><div class="session-block">
+          <div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación — 2× por semana, 1.200m cada una</div><div class="session-detail">Suave pero con algo de intensidad. 200 cal + 4×200m + 200 calma. Mantener la sensación del agua.</div><span class="session-tag tag-z2">ZONA 2</span></div></div>
+          <div class="session-item" style="margin-top:6px"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici — 1h 15min (S14) / 1 hora (S15)</div><div class="session-detail">Zona 2. Puede incluir 3×3 min más vivo para mantener las piernas activas.</div><span class="session-tag tag-z2">ZONA 2</span></div></div>
+          <div class="session-item" style="margin-top:6px"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote — 35 min (S14) / 25 min (S15)</div><div class="session-detail">Zona 2. Puede incluir 4×1 min a Zona 3 para mantener las piernas despiertas.</div><span class="session-tag tag-z2">ZONA 2</span></div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title"><div class="week-num">S16</div><div class="week-meta"><h3>Semana de la carrera</h3><span>28 sep – 4 oct</span></div></div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><div class="day-label">Lunes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación suave — 800m</div><div class="session-detail">Solo para sentirte en el agua. Muy suave.</div><span class="session-tag tag-rest">ACTIVACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Martes</div><div class="session-block"><div class="session-item"><div class="session-icon">🚴</div><div class="session-content"><div class="session-name">Bici — 30 minutos</div><div class="session-detail">Paseo. Solo para que las piernas se acuerden qué es pedalear.</div><span class="session-tag tag-rest">ACTIVACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Miércoles</div><div class="session-block"><div class="session-item"><div class="session-icon">🏃</div><div class="session-content"><div class="session-name">Trote — 20 min con 3×1 min más rápido</div><div class="session-detail">Solo para activar. Zona 2 con 3 acelerones de 1 minuto.</div><span class="session-tag tag-rest">ACTIVACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Jueves</div><div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content"><div class="session-name">Descanso total</div><div class="session-detail">Prepará el equipo. Revisá la bici. Armá la bolsa de carrera.</div><span class="session-tag tag-rest">LOGÍSTICA</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Viernes</div><div class="session-block"><div class="session-item"><div class="session-icon">🏊</div><div class="session-content"><div class="session-name">Natación muy suave — 600m</div><div class="session-detail">Solo para sentirte en el agua. No hagas nada más.</div><span class="session-tag tag-rest">ACTIVACIÓN</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Sábado</div><div class="session-block"><div class="session-item"><div class="session-icon">😴</div><div class="session-content"><div class="session-name">Descanso total + preparación</div><div class="session-detail">Comé bien, dormí temprano. El cuerpo está listo. La carrera la corrés mañana.</div><span class="session-tag tag-rest">DESCANSO</span></div></div></div></div>
+        <div class="day-row"><div class="day-label">Domingo 4/10</div><div class="session-block"><div class="session-item"><div class="session-icon">🏆</div><div class="session-content"><div class="session-name">MEDIO IRONMAN — ¡FELIZ CUMPLE!</div><div class="session-detail">Salen a la par: natación cómodo, bici constante en Zona 2/3, carrera con lo que queda. Si llegaste hasta acá con el plan, llegás a la meta.</div><span class="session-tag tag-key">🎂 HOY ES TU DÍA</span></div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ZONE GUIDE ===== -->
+  <div class="phase-content" id="phase-4" style="display:none">
+    <div class="phase-header">
+      <div class="phase-number">⚡</div>
+      <div class="phase-info">
+        <h2>GUÍA DE ZONAS</h2>
+        <p>Cómo saber en qué zona estás entrenando</p>
+      </div>
+    </div>
+
+    <div class="zone-guide">
+      <h3>LAS ZONAS DE ENTRENAMIENTO</h3>
+      <div class="zone-row">
+        <div class="zone-tag z2t">ZONA 1</div>
+        <div>
+          <div class="zone-feel">Caminata rápida</div>
+          <div class="zone-desc">Podés hablar con frases largas, sin esfuerzo. Recuperación activa.</div>
+        </div>
+      </div>
+      <div class="zone-row">
+        <div class="zone-tag z2t">ZONA 2</div>
+        <div>
+          <div class="zone-feel">Conversacional con esfuerzo leve</div>
+          <div class="zone-desc">Podés hablar frases completas pero notás que estás haciendo esfuerzo. El 80% del plan es acá. Si llegás al hospital cansado, estás yendo demasiado fuerte.</div>
+        </div>
+      </div>
+      <div class="zone-row">
+        <div class="zone-tag z3t">ZONA 3</div>
+        <div>
+          <div class="zone-feel">Incómodo pero sostenible</div>
+          <div class="zone-desc">Podés hablar pero te cuesta. Frases cortas. Usada en algunos intervalos de Fase 2 y 3.</div>
+        </div>
+      </div>
+      <div class="zone-row">
+        <div class="zone-tag z4t">ZONA 4</div>
+        <div>
+          <div class="zone-feel">Difícil de mantener</div>
+          <div class="zone-desc">Hablar te cuesta mucho. Solo en intervalos cortos. Entrenas esto muy poco en este plan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-box" style="margin-top:24px">
+      <div class="tips-title">🏊 NATACIÓN — Tips específicos</div>
+      <ul class="tips-list">
+        <li><strong>Exhalá bajo el agua:</strong> Muchos nadadores principiantes exhalan afuera del agua e inhalan y exhalan afuera. Exhalá lento mientras la cara está en el agua.</li>
+        <li><strong>Girar el cuerpo:</strong> Cada brazada debe girar un poco el cuerpo. No nadar plano como tabla.</li>
+        <li><strong>Cabeza neutra:</strong> La cabeza mira directo al fondo. No levantes la vista al frente mientras nadás.</li>
+        <li><strong>Posición abierta agua:</strong> En el Medio Ironman largás todos juntos. Posicionarte atrás-costado para evitar el caos de la largada.</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:16px">
+      <div class="tips-title">🚴 BICI DE MONTAÑA — Lo que tenés que saber</div>
+      <ul class="tips-list">
+        <li><strong>Vas a ir más lento:</strong> Una bici de montaña puede costarte 20–40 min extra en los 90km vs una de ruta. Lo importante es terminar.</li>
+        <li><strong>Neumáticos:</strong> Si podés cambiar a cubiertas de ruta (más finas, menos rodadura) en la bici de montaña, ganás mucho.</li>
+        <li><strong>Posición:</strong> Espalda baja pero no encorvada. Codos levemente flexionados. Mirada 10m adelante.</li>
+        <li><strong>Nutrición en bici:</strong> Come cada 40–45 min aunque no tengas hambre. Cuando sentís hambre ya es tarde.</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:16px">
+      <div class="tips-title">🏃 CARRERA — El segmento más duro</div>
+      <ul class="tips-list">
+        <li><strong>Las piernas van a estar destruidas:</strong> Al arrancar a correr después de 90km de bici, las piernas van a sentirse de cemento. Es normal. En 5–10 min mejora.</li>
+        <li><strong>Ritmo de tortuga:</strong> Salí LENTO. Los primeros 5km son mentales. No te compares con nadie.</li>
+        <li><strong>Caminá si hace falta:</strong> En el Medio Ironman, caminar los puestos de hidratación está bien. No te bajes de la carrera.</li>
+        <li><strong>Cómo entrenamos esto:</strong> Los "ladrillos" del sábado-domingo son exactamente para esto.</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:16px">
+      <div class="tips-title">🍎 NUTRICIÓN BÁSICA</div>
+      <ul class="tips-list">
+        <li><strong>Antes de entrenar (&gt;45 min):</strong> Algo liviano 1h antes. Banana, tostada con mantequilla de maní, barra de cereal.</li>
+        <li><strong>Durante la bici larga:</strong> Cada 40–45 min comé algo. Banana, barra, dátiles, gel deportivo.</li>
+        <li><strong>Hidratación:</strong> 500–750ml por hora. No esperés tener sed.</li>
+        <li><strong>Post entrenamiento:</strong> Dentro de los 30 min: proteína + carbohidrato. Yogur con fruta, huevos con tostada.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== RECUPERACIÓN ===== -->
+  <div class="phase-content" id="phase-5" style="display:none">
+    <div class="phase-header">
+      <div class="phase-number">💤</div>
+      <div class="phase-info">
+        <h2>RECUPERACIÓN</h2>
+        <p>La parte del entrenamiento que pasa mientras dormís</p>
+      </div>
+    </div>
+
+    <div class="tips-box" style="margin-bottom:24px">
+      <div class="tips-title">⚡ POR QUÉ LA RECUPERACIÓN ES TAN IMPORTANTE</div>
+      <ul class="tips-list">
+        <li><strong>El músculo no crece mientras entrenás.</strong> Crece mientras descansás. El entrenamiento es el estímulo, el descanso es la adaptación. Sin recuperación, el entrenamiento es daño sin beneficio.</li>
+        <li><strong>El 80% de los triatletas amateurs se lesionan por entrenar de más</strong>, no por entrenar de menos. La recuperación es lo que separa a los que llegan a la línea de largada de los que no.</li>
+        <li><strong>En un plan de 16 semanas como el tuyo</strong>, la recuperación es tan parte del plan como las sesiones de bici o natación. No es opcional.</li>
+      </ul>
+    </div>
+
+    <!-- RUTINA POST ENTRENO -->
+    <div class="week-card">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num" style="font-size:22px;width:auto;padding-right:4px">🧘</div>
+          <div class="week-meta">
+            <h3>Rutina post-entrenamiento — Hacer SIEMPRE</h3>
+            <span>Después de cada sesión, sin excepción</span>
+          </div>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+
+        <div class="day-row">
+          <div class="day-label">Paso 1</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🚶</div>
+              <div class="session-content">
+                <div class="session-name">Vuelta a la calma — 3 a 5 minutos</div>
+                <div class="session-detail">Nunca pares de golpe. Después de correr o pedalear, caminá 3-5 minutos o trotá muy suave. Esto baja la frecuencia cardíaca de forma gradual y evita mareos y calambres.</div>
+                <span class="session-tag tag-rest">OBLIGATORIO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Paso 2</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🥤</div>
+              <div class="session-content">
+                <div class="session-name">Hidratación inmediata</div>
+                <div class="session-detail">Apenas terminás, tomá 500ml de agua en los primeros 10 minutos. Si el entrenamiento duró más de 1 hora, agregale una pizca de sal o un isotónico para reponer electrolitos.</div>
+                <span class="session-tag tag-rest">OBLIGATORIO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Paso 3</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🍌</div>
+              <div class="session-content">
+                <div class="session-name">Ventana anabólica — dentro de los 30 minutos</div>
+                <div class="session-detail">Comé algo que combine proteína + carbohidrato dentro de los 30 minutos de terminar. Esta "ventana" es cuando el músculo absorbe mejor los nutrientes para repararse. Opciones ideales: yogur griego con banana · huevos revueltos con tostada · licuado de leche con fruta · arroz con pollo (si es almuerzo/cena).</div>
+                <span class="session-tag tag-key">🔑 CLAVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Paso 4</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🧘</div>
+              <div class="session-content">
+                <div class="session-name">Estiramientos — 10 a 15 minutos</div>
+                <div class="session-detail">Nunca estires en frío antes de entrenar. Los estiramientos van DESPUÉS. Mantené cada posición 30 segundos sin rebotar. Si duele más de lo que debería, aflojá.</div>
+                <span class="session-tag tag-rest">OBLIGATORIO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estiramientos detallados -->
+        <div style="padding: 12px 0 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase;">Estiramientos detallados</div>
+
+        <div class="day-row">
+          <div class="day-label">Pantorrillas</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🦵</div>
+              <div class="session-content">
+                <div class="session-name">Estiramiento de pantorrilla — 30 seg cada lado</div>
+                <div class="session-detail">Apoyá la punta del pie contra una pared o escalón y empujá el talón hacia el piso. Mantené la rodilla recta para trabajar el gastrocnemio, o doblá levemente para trabajar el sóleo. Sentís el tirón en la parte de atrás de la pierna.</div>
+                <span class="session-tag tag-z2">×2 CADA LADO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Cuádriceps</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🦵</div>
+              <div class="session-content">
+                <div class="session-name">Estiramiento de cuádriceps — 30 seg cada lado</div>
+                <div class="session-detail">De pie, agarrá el tobillo y llevá el talón hacia el glúteo. Rodillas juntas, cadera hacia adelante. Si perdés el equilibrio, apoyate en una pared. Este músculo es el que más trabaja en la bici y en la carrera.</div>
+                <span class="session-tag tag-z2">×2 CADA LADO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Isquiotibiales</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🦵</div>
+              <div class="session-content">
+                <div class="session-name">Estiramiento de isquiotibiales — 30 seg cada lado</div>
+                <div class="session-detail">Sentado en el piso, una pierna estirada y la otra doblada hacia adentro. Inclinás el torso hacia adelante desde la cadera (no desde la espalda) intentando tocarte la punta del pie. No importa si no llegás, lo que importa es sentir el tirón en la parte trasera del muslo.</div>
+                <span class="session-tag tag-z2">×2 CADA LADO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Cadera y glúteo</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🧘</div>
+              <div class="session-content">
+                <div class="session-name">Estiramiento de cadera en "4" — 30 seg cada lado</div>
+                <div class="session-detail">Acostado boca arriba. Cruzá el tobillo derecho sobre la rodilla izquierda, formando el número 4. Agarrá el muslo izquierdo con las dos manos y tirá suave hacia el pecho. Sentís el tirón en el glúteo y la cadera. Este estiramiento previene lesiones de rodilla y dolor de espalda baja en ciclistas.</div>
+                <span class="session-tag tag-z2">×2 CADA LADO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Espalda baja</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🧘</div>
+              <div class="session-content">
+                <div class="session-name">Abrazo de rodillas — 30 segundos</div>
+                <div class="session-detail">Acostado boca arriba, abrazás las dos rodillas al pecho y te mecés suave de lado a lado. La espalda baja sufre mucho en la bici, especialmente en la bici de montaña. Este ejercicio libera la tensión lumbar.</div>
+                <span class="session-tag tag-z2">×1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <div class="day-label">Cuello y hombros</div>
+          <div class="session-block">
+            <div class="session-item">
+              <div class="session-icon">🧘</div>
+              <div class="session-content">
+                <div class="session-name">Estiramiento de cuello — 20 seg cada lado</div>
+                <div class="session-detail">Inclinás la cabeza hacia un lado llevando la oreja al hombro. Podés ayudarte poniendo la mano encima de la cabeza con muy poca presión. Después hacia adelante, llevando el mentón al pecho. En la bici la posición del cuello es incómoda y genera tensión que se acumula semana a semana.</div>
+                <span class="session-tag tag-z2">×2 CADA LADO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SUEÑO -->
+    <div class="week-card" style="margin-top:20px">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num" style="font-size:22px;width:auto;padding-right:4px">😴</div>
+          <div class="week-meta">
+            <h3>El sueño — La herramienta más poderosa</h3>
+            <span>El músculo se repara mientras dormís, no mientras entrenás</span>
+          </div>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row">
+          <div class="day-label">Mínimo</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">⏰</div><div class="session-content">
+            <div class="session-name">7 a 9 horas por noche</div>
+            <div class="session-detail">No es negociable. Con 6 horas o menos, la hormona de crecimiento que repara el músculo no llega a producirse en cantidad suficiente. Si trabajás de noche en el hospital, planificá la siesta como parte del entrenamiento.</div>
+            <span class="session-tag tag-key">🔑 FUNDAMENTAL</span>
+          </div></div></div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">La noche antes</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">📵</div><div class="session-content">
+            <div class="session-name">Protocolo pre-sueño</div>
+            <div class="session-detail">30 minutos antes de dormir: bajá el brillo de la pantalla o usá modo nocturno. La luz azul del celular inhibe la melatonina. Si podés, dejá el teléfono fuera del cuarto. El cuarto fresco (18–20°C) mejora la calidad del sueño.</div>
+            <span class="session-tag tag-z2">RECOMENDADO</span>
+          </div></div></div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Siesta</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">💤</div><div class="session-content">
+            <div class="session-name">Siesta de 20 minutos si dormiste mal</div>
+            <div class="session-detail">Si la noche anterior dormiste menos de 6 horas (guardia, estudio, etc.), una siesta de 20 minutos antes o después del entrenamiento recupera parte del déficit. Más de 30 minutos te deja groggy, así que poné alarma.</div>
+            <span class="session-tag tag-z2">OPCIONAL</span>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIDRATACIÓN -->
+    <div class="week-card" style="margin-top:20px">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num" style="font-size:22px;width:auto;padding-right:4px">💧</div>
+          <div class="week-meta">
+            <h3>Hidratación diaria — No solo durante el entrenamiento</h3>
+            <span>El 70% de la fatiga crónica en atletas es deshidratación</span>
+          </div>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row">
+          <div class="day-label">Al despertar</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🌅</div><div class="session-content">
+            <div class="session-name">500ml de agua antes del desayuno</div>
+            <div class="session-detail">Dormiste 7-8 horas sin tomar nada. El cuerpo arranca deshidratado. Tomá un vaso grande de agua apenas te levantás, antes del café. Esto también activa el metabolismo.</div>
+            <span class="session-tag tag-rest">HÁBITO DIARIO</span>
+          </div></div></div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Durante el día</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">💧</div><div class="session-content">
+            <div class="session-name">2 a 3 litros totales en días de entrenamiento</div>
+            <div class="session-detail">Además del agua durante el entrenamiento, necesitás hidratarte todo el día. Truco simple: orina clara o amarillo muy pálido = bien hidratado. Orina amarillo oscuro = tomá agua ya. En el hospital esto es difícil, pero intentá tener siempre una botella a mano.</div>
+            <span class="session-tag tag-z2">OBJETIVO DIARIO</span>
+          </div></div></div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Durante entreno</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🚰</div><div class="session-content">
+            <div class="session-name">500 a 750ml por hora de entrenamiento</div>
+            <div class="session-detail">No esperés a tener sed. La sed aparece cuando ya estás 2% deshidratado, y con eso baja el rendimiento un 10–20%. En la bici: un sorbo cada 10-15 min. En la corrida: cada 3-4km. En el Medio Ironman vas a encontrar puestos de hidratación cada 20km en bici y cada 2km en carrera.</div>
+            <span class="session-tag tag-key">🔑 DURANTE</span>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÍAS DE RECUPERACIÓN -->
+    <div class="week-card" style="margin-top:20px">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title">
+          <div class="week-num" style="font-size:22px;width:auto;padding-right:4px">🛁</div>
+          <div class="week-meta">
+            <h3>Técnicas de recuperación activa</h3>
+            <span>Herramientas extra para recuperarte más rápido</span>
+          </div>
+        </div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row">
+          <div class="day-label">Ducha fría</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🚿</div><div class="session-content">
+            <div class="session-name">Ducha fría o alterna después de entrenos duros</div>
+            <div class="session-detail">Después de la bici larga del sábado o sesiones de más de 1h, terminá la ducha con 60-90 segundos de agua fría en las piernas. Reduce la inflamación muscular y acelera la recuperación. No tiene que ser un baño de hielo, alcanza con agua fría de la canilla.</div>
+            <span class="session-tag tag-z2">DESPUÉS DE SESIÓN LARGA</span>
+          </div></div></div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Elevación</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🛋️</div><div class="session-content">
+            <div class="session-name">Piernas elevadas 10-15 minutos</div>
+            <div class="session-detail">Acostado boca arriba, apoyá las piernas contra la pared formando un ángulo de 90°. Esto drena el ácido láctico y reduce la hinchazón. Podés hacerlo viendo el celular. Especialmente útil los días de doble sesión o después de la bici larga.</div>
+            <span class="session-tag tag-z2">SÁBADOS Y DOMINGOS</span>
+          </div></div></div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Foam roller</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🧻</div><div class="session-content">
+            <div class="session-name">Foam roller o automasaje — opcional pero muy útil</div>
+            <div class="session-detail">Si conseguís un rodillo de foam (cuestan $5-15 USD), usalo en cuádriceps, isquiotibiales y pantorrillas 5 minutos después de los estiramientos. Pasás el rodillo lento sobre el músculo y cuando encontrás un punto que duele, te quedás ahí 20-30 segundos. Es incómodo pero funciona.</div>
+            <span class="session-tag tag-z2">OPCIONAL</span>
+          </div></div></div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Caminata</div>
+          <div class="session-block"><div class="session-item"><div class="session-icon">🚶</div><div class="session-content">
+            <div class="session-name">Caminata suave en días de descanso</div>
+            <div class="session-detail">Los días marcados como "descanso activo" en el plan, una caminata de 20-30 minutos a ritmo paseo es mejor que quedarse quieto. Aumenta el flujo sanguíneo hacia los músculos dañados sin generar nueva fatiga. No lo conviertas en trote, que si no no es descanso.</div>
+            <span class="session-tag tag-rest">DÍAS DE DESCANSO</span>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÑALES DE ALERTA -->
+    <div class="tips-box" style="margin-top:24px; border-color: rgba(255,77,109,0.4);">
+      <div class="tips-title" style="color:var(--run)">🚨 SEÑALES DE QUE NECESITÁS MÁS RECUPERACIÓN</div>
+      <ul class="tips-list">
+        <li><strong>Te despertás más cansado que cuando te acostaste:</strong> El cuerpo no pudo repararse durante la noche. Reducí el entrenamiento 50% esa semana.</li>
+        <li><strong>El ritmo que antes era fácil ahora te cuesta:</strong> Señal clásica de sobreentrenamiento. No te fuerces, eso empeora la situación.</li>
+        <li><strong>Irritabilidad o mal humor constante:</strong> El cortisol elevado por exceso de entrenamiento afecta el estado de ánimo. Más descanso, no más entrenamiento.</li>
+        <li><strong>Dolor articular (rodilla, cadera, tobillo):</strong> Dolor muscular es normal. Dolor en articulaciones NO. Pará esa disciplina y consultá antes de seguir.</li>
+        <li><strong>Frecuencia cardíaca en reposo elevada:</strong> Si tu Apple Watch te muestra que tu FC en reposo subió 5-7 bpm comparado con tu promedio, es señal de que el cuerpo está bajo estrés. Día de descanso obligatorio.</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:16px">
+      <div class="tips-title">🍽️ NUTRICIÓN DE RECUPERACIÓN — LO BÁSICO</div>
+      <ul class="tips-list">
+        <li><strong>Los primeros 30 minutos son oro:</strong> Proteína + carbohidrato inmediatamente después de entrenar. El músculo está abierto para absorber nutrientes. Después de esa ventana, la absorción baja considerablemente.</li>
+        <li><strong>Proteína diaria:</strong> Intentá consumir 1.4 a 1.6 gramos de proteína por kilo de peso corporal. Si pesás 75kg, son 105–120g de proteína por día. Fuentes: huevos, pollo, carne, legumbres, yogur griego.</li>
+        <li><strong>Carbohidratos antes de la sesión larga:</strong> El sábado, la noche anterior comé algo con carbohidratos (pasta, arroz, papa). No tenés que hacer "carga de carbohidratos" extrema, solo no ir en ayunas a una sesión de 2+ horas.</li>
+        <li><strong>Antiinflamatorios naturales:</strong> Cúrcuma, jengibre, cerezas, arándanos. Si tenés las piernas muy inflamadas después de una sesión dura, un batido con arándanos ayuda más de lo que parece.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ===== CHECKLIST ===== -->
+  <div class="phase-content" id="phase-6" style="display:none">
+    <div class="phase-header">
+      <div class="phase-number">✓</div>
+      <div class="phase-info">
+        <h2>CHECKLIST</h2>
+        <p>Tick lo que ya tenés o lograste</p>
+      </div>
+    </div>
+
+    <div class="tips-box" style="margin-bottom:24px">
+      <div class="tips-title">🎒 EQUIPO NECESARIO</div>
+      <div class="checklist-section" id="equipo-list">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Bici (tenés ✓) — evaluar cambiar a neumáticos de ruta</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Casco (obligatorio en la carrera)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Zapatillas de running</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Antiparras de natación</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Malla o traje de triatlón</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Bidones (mínimo 2) para la bici</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Gafas de sol para la bici</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Medias de triatlón o running</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Reloj GPS o app de entrenamiento (opcional pero útil)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Inscripción al Medio Ironman de Buenos Aires pagada</div></div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-title">📋 HITOS DEL ENTRENAMIENTO</div>
+      <div class="checklist-section">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Correr 30 minutos sin parar (Semana 3)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Nadar 1.000m seguido (Semana 2)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Completar la primera bici larga de 1h30 (Semana 2)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Primer "ladrillo": bici + trote el mismo día (Semana 1)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Nadar 1.500m seguido (Semana 7)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Correr 45 minutos sin parar (Semana 7)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Bici de 2 horas (Semana 5)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Nadar 1.900m seguido (Semana 10) 🏆</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Correr 1 hora sin parar (Semana 10) 🏆</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Bici de 3 horas (Semana 9) 🏆</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Simulación ladrillo: 2h30 bici + 45 min trote (Semana 11) 🏆</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Llegar al taper sin lesiones</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">🎂 CRUZAR LA META EL 4 DE OCTUBRE</div></div>
+      </div>
+    </div>
+
+    <div class="progress-section" style="margin-top:24px">
+      <div class="progress-title">PROGRESO DE DISTANCIAS</div>
+      <div class="progress-item">
+        <div class="progress-header">
+          <div class="progress-label" style="color:var(--swim)">🏊 Natación</div>
+          <div class="progress-values">Hoy: ~1.000m → Meta: 1.900m</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill fill-swim" style="width:53%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header">
+          <div class="progress-label" style="color:var(--bike)">🚴 Bici</div>
+          <div class="progress-values">Hoy: &lt;30km → Meta: 90km</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill fill-bike" style="width:22%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header">
+          <div class="progress-label" style="color:var(--run)">🏃 Carrera</div>
+          <div class="progress-values">Hoy: ~2km → Meta: 21.1km</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill fill-run" style="width:9%"></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Plan diseñado para <strong>BAUTISTA</strong> · Medio Ironman Buenos Aires · <strong>4 de octubre</strong> · Tu cumpleaños
+</div>
+
+<script>
+  // COUNTDOWN
+  function updateCountdown() {
+    const race = new Date('2025-10-04T07:00:00-03:00');
+    const now = new Date();
+    const diff = race - now;
+    if (diff <= 0) {
+      document.getElementById('cd-weeks').textContent = '🏆';
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '0';
+      return;
+    }
+    const weeks = Math.floor(diff / (1000*60*60*24*7));
+    const days = Math.floor((diff % (1000*60*60*24*7)) / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    document.getElementById('cd-weeks').textContent = weeks;
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = hours;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+
+  // PHASE NAV
+  function showPhase(idx) {
+    document.querySelectorAll('.phase-content').forEach((el, i) => {
+      el.style.display = i === idx ? 'block' : 'none';
+    });
+    document.querySelectorAll('.phase-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === idx);
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // WEEK TOGGLE
+  function toggleWeek(header) {
+    const body = header.nextElementSibling;
+    const toggle = header.querySelector('.week-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggle.classList.toggle('open', !isOpen);
+  }
+
+  // PROTOCOL TOGGLE
+  function toggleProtocol(btn) {
+    const protocol = btn.nextElementSibling;
+    const isOpen = protocol.classList.contains('open');
+    protocol.classList.toggle('open', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+    btn.textContent = isOpen ? '▼ VER PROTOCOLO COMPLETO' : '▲ OCULTAR PROTOCOLO';
+  }
+
+  // CHECKLIST
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+    const box = item.querySelector('.check-box');
+    box.textContent = item.classList.contains('done') ? '✓' : '';
+    saveChecks();
+  }
+
+  function saveChecks() {
+    const items = document.querySelectorAll('.check-item');
+    const state = Array.from(items).map(i => i.classList.contains('done'));
+    try { localStorage.setItem('bautista_checks', JSON.stringify(state)); } catch(e) {}
+  }
+
+  function loadChecks() {
+    try {
+      const state = JSON.parse(localStorage.getItem('bautista_checks') || '[]');
+      const items = document.querySelectorAll('.check-item');
+      state.forEach((done, i) => {
+        if (done && items[i]) {
+          items[i].classList.add('done');
+          items[i].querySelector('.check-box').textContent = '✓';
+        }
+      });
+    } catch(e) {}
+  }
+  loadChecks();
+
+  // Auto-open first week of each phase
+  document.querySelectorAll('.week-card').forEach((card, i) => {
+    if (i === 0) {
+      const body = card.querySelector('.week-body');
+      const toggle = card.querySelector('.week-toggle');
+      if (body && toggle) {
+        body.classList.add('open');
+        toggle.classList.add('open');
+      }
+    }
+  });
+</script>
+</body>
+</html>
