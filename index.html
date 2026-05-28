@@ -681,11 +681,32 @@
 
   /* MOBILE */
   @media (max-width: 600px) {
-    .day-row { grid-template-columns: 85px 1fr; gap: 8px; }
-    .hero-stats { gap: 10px; }
-    .phase-header { gap: 10px; }
-    .phase-number { font-size: 60px; }
+    .day-row { 
+      grid-template-columns: 1fr; 
+      gap: 4px; 
+    }
+    .day-label {
+      font-size: 10px;
+      padding: 6px 0 2px;
+      border-bottom: none;
+    }
+    .hero-stats { gap: 8px; }
+    .stat-pill { font-size: 11px; padding: 6px 12px; }
+    .phase-header { gap: 8px; flex-wrap: wrap; }
+    .phase-number { font-size: 48px; }
+    .phase-goal { font-size: 11px; padding: 10px; }
     .week-pills { display: none; }
+    .week-meta h3 { font-size: 14px; }
+    .session-name { font-size: 13px; }
+    .session-detail { font-size: 11px; }
+    .step-badge { font-size: 8px; padding: 2px 5px; }
+    .step-title { font-size: 11px; }
+    .step-desc { font-size: 11px; }
+    .main { padding: 0 12px 40px; }
+    .tips-box { padding: 14px; }
+    .tips-list li { font-size: 12px; }
+    .zone-row { font-size: 12px; }
+    .check-text { font-size: 12px; }
   }
 </style>
 </head>
@@ -733,6 +754,7 @@
   <button class="phase-btn" onclick="showPhase(4)">GUÍA DE ZONAS</button>
   <button class="phase-btn" onclick="showPhase(5)">RECUPERACIÓN</button>
   <button class="phase-btn" onclick="showPhase(6)">CHECKLIST</button>
+  <button class="phase-btn" onclick="showPhase(7)">📈 PROGRESO</button>
 </div>
 
 <div class="main">
@@ -2274,6 +2296,115 @@
 
 </div>
 
+<!-- PROGRESO -->
+<div class="phase-content" id="phase-7" style="display:none">
+  <div class="phase-header">
+    <div class="phase-number">📈</div>
+    <div class="phase-info">
+      <h2>MI PROGRESO</h2>
+      <p>Cargá tus datos cada semana y ve cómo mejorás</p>
+    </div>
+  </div>
+
+  <!-- CARGA SEMANAL -->
+  <div class="week-card" style="margin-bottom:20px">
+    <div class="week-header" onclick="toggleWeek(this)">
+      <div class="week-title">
+        <div class="week-num" style="font-size:20px;width:auto;padding-right:8px">✏️</div>
+        <div class="week-meta"><h3>Cargar semana</h3><span>Completá los datos después de cada semana</span></div>
+      </div>
+      <div class="week-toggle">▼</div>
+    </div>
+    <div class="week-body open">
+      <div style="padding:8px 0">
+
+        <div style="margin-bottom:16px">
+          <label style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;color:var(--accent);display:block;margin-bottom:6px">SEMANA #</label>
+          <input type="number" id="prog-semana" min="1" max="16" placeholder="1" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:14px;width:80px;font-family:var(--font-body)">
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:12px;margin-bottom:16px">
+
+          <div style="background:var(--surface);border-radius:10px;padding:14px;border:1px solid rgba(0,212,255,0.2)">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:var(--swim);margin-bottom:10px">🏊 NATACIÓN</div>
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">Metros totales</label>
+            <input type="number" id="prog-swim" placeholder="1800" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%;font-family:var(--font-body);margin-bottom:8px">
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">Mayor serie sin parar (m)</label>
+            <input type="number" id="prog-swim-serie" placeholder="500" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%;font-family:var(--font-body)">
+          </div>
+
+          <div style="background:var(--surface);border-radius:10px;padding:14px;border:1px solid rgba(232,244,0,0.2)">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:var(--bike);margin-bottom:10px">🚴 BICI</div>
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">Km bici larga</label>
+            <input type="number" id="prog-bike" placeholder="25" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%;font-family:var(--font-body);margin-bottom:8px">
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">Tiempo (min)</label>
+            <input type="number" id="prog-bike-time" placeholder="75" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%;font-family:var(--font-body)">
+          </div>
+
+          <div style="background:var(--surface);border-radius:10px;padding:14px;border:1px solid rgba(255,77,109,0.2)">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:var(--run);margin-bottom:10px">🏃 CARRERA</div>
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">Tiempo trote (min)</label>
+            <input type="number" id="prog-run-time" placeholder="20" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%;font-family:var(--font-body);margin-bottom:8px">
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">Ritmo promedio (min/km)</label>
+            <input type="number" id="prog-run-pace" placeholder="6.5" step="0.1" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%;font-family:var(--font-body)">
+          </div>
+
+          <div style="background:var(--surface);border-radius:10px;padding:14px;border:1px solid rgba(100,100,160,0.3)">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:var(--muted);margin-bottom:10px">💪 GYM + FC</div>
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">Gym completado</label>
+            <select id="prog-gym" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%;font-family:var(--font-body);margin-bottom:8px">
+              <option value="1">✅ Sí</option>
+              <option value="0">❌ No</option>
+            </select>
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">FC reposo al despertar</label>
+            <input type="number" id="prog-fc" placeholder="58" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;width:100%;font-family:var(--font-body)">
+          </div>
+
+        </div>
+
+        <div style="margin-bottom:16px">
+          <label style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;color:var(--muted);display:block;margin-bottom:6px">NOTA DE LA SEMANA (opcional)</label>
+          <textarea id="prog-nota" placeholder="¿Cómo te sentiste? ¿Algo que destacar?" rows="2" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:13px;width:100%;font-family:var(--font-body);resize:none"></textarea>
+        </div>
+
+        <button onclick="guardarSemana()" style="background:var(--accent);color:#000;font-family:var(--font-display);font-size:18px;letter-spacing:0.1em;padding:12px 32px;border:none;border-radius:8px;cursor:pointer;width:100%">GUARDAR SEMANA</button>
+        <div id="prog-msg" style="text-align:center;margin-top:8px;font-size:12px;color:var(--accent);font-family:var(--font-mono);display:none">✓ Guardado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRÁFICOS -->
+  <div id="prog-charts" style="display:none">
+    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;margin-bottom:16px">Progresión semana a semana</div>
+
+    <div style="background:var(--surface);border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid var(--border)">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--run);margin-bottom:12px">🏃 CARRERA — Tiempo continuo (min)</div>
+      <canvas id="chart-run" height="120"></canvas>
+    </div>
+
+    <div style="background:var(--surface);border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid var(--border)">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--swim);margin-bottom:12px">🏊 NATACIÓN — Mayor serie continua (m)</div>
+      <canvas id="chart-swim" height="120"></canvas>
+    </div>
+
+    <div style="background:var(--surface);border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid var(--border)">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--bike);margin-bottom:12px">🚴 BICI — Km sesión larga</div>
+      <canvas id="chart-bike" height="120"></canvas>
+    </div>
+
+    <div style="background:var(--surface);border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid var(--border)">
+      <div style="font-family:var(--font-mono);font-size:11px;color:#a0a0d0;margin-bottom:12px">❤️ FC EN REPOSO — Tendencia (bpm)</div>
+      <canvas id="chart-fc" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div id="prog-historial"></div>
+
+  <button onclick="borrarTodo()" style="background:transparent;border:1px solid rgba(255,77,109,0.3);color:rgba(255,77,109,0.6);font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;padding:8px 16px;border-radius:6px;cursor:pointer;margin-top:16px">BORRAR TODOS LOS DATOS</button>
+
+</div>
+
 <!-- FOOTER -->
 <div class="footer">
   Plan diseñado para <strong>BAUTISTA</strong> · Medio Ironman Buenos Aires · <strong>4 de octubre</strong> · Tu cumpleaños
@@ -2369,6 +2500,122 @@
       }
     }
   });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+  // PROGRESS TRACKING
+  const STORAGE_KEY = 'bautista_progress';
+
+  function getProgreso() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+  }
+
+  function guardarSemana() {
+    const semana = parseInt(document.getElementById('prog-semana').value);
+    if (!semana || semana < 1 || semana > 16) { alert('Ingresá un número de semana entre 1 y 16'); return; }
+
+    const data = getProgreso().filter(d => d.semana !== semana);
+    data.push({
+      semana,
+      swim: parseFloat(document.getElementById('prog-swim').value) || 0,
+      swimSerie: parseFloat(document.getElementById('prog-swim-serie').value) || 0,
+      bikeKm: parseFloat(document.getElementById('prog-bike').value) || 0,
+      bikeTime: parseFloat(document.getElementById('prog-bike-time').value) || 0,
+      runTime: parseFloat(document.getElementById('prog-run-time').value) || 0,
+      runPace: parseFloat(document.getElementById('prog-run-pace').value) || 0,
+      gym: parseInt(document.getElementById('prog-gym').value),
+      fc: parseFloat(document.getElementById('prog-fc').value) || 0,
+      nota: document.getElementById('prog-nota').value
+    });
+    data.sort((a,b) => a.semana - b.semana);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+
+    const msg = document.getElementById('prog-msg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 2000);
+
+    renderProgreso();
+  }
+
+  function borrarTodo() {
+    if (confirm('¿Seguro? Se borran todos los datos de progreso.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderProgreso();
+    }
+  }
+
+  let charts = {};
+
+  function renderProgreso() {
+    const data = getProgreso();
+    const chartsDiv = document.getElementById('prog-charts');
+    const histDiv = document.getElementById('prog-historial');
+
+    if (data.length === 0) {
+      chartsDiv.style.display = 'none';
+      histDiv.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px">Todavía no cargaste ninguna semana. ¡Completá tu primera semana arriba!</div>';
+      return;
+    }
+
+    chartsDiv.style.display = 'block';
+    const labels = data.map(d => 'S' + d.semana);
+    const chartDefaults = { tension: 0.3, pointRadius: 5, pointHoverRadius: 7, borderWidth: 2, fill: true };
+
+    const makeChart = (id, label, values, color) => {
+      const ctx = document.getElementById(id).getContext('2d');
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label,
+            data: values,
+            borderColor: color,
+            backgroundColor: color + '20',
+            ...chartDefaults
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: '#7070a0', font: { family: 'DM Mono', size: 11 } }, grid: { color: '#2a2a3d' } },
+            y: { ticks: { color: '#7070a0', font: { family: 'DM Mono', size: 11 } }, grid: { color: '#2a2a3d' } }
+          }
+        }
+      });
+    };
+
+    makeChart('chart-run', 'Min corriendo', data.map(d => d.runTime), '#ff4d6d');
+    makeChart('chart-swim', 'Serie máx (m)', data.map(d => d.swimSerie), '#00d4ff');
+    makeChart('chart-bike', 'Km bici larga', data.map(d => d.bikeKm), '#e8f400');
+    makeChart('chart-fc', 'FC reposo', data.map(d => d.fc).filter(v => v > 0).length > 0 ? data.map(d => d.fc || null) : [], '#a0a0d0');
+
+    // Historial
+    histDiv.innerHTML = `
+      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;margin:24px 0 12px">Historial</div>
+      ${[...data].reverse().map(d => `
+        <div style="background:var(--surface);border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-family:var(--font-display);font-size:22px;letter-spacing:0.05em;color:var(--accent)">SEMANA ${d.semana}</span>
+            ${d.gym ? '<span style="font-family:var(--font-mono);font-size:10px;background:rgba(0,255,100,0.1);color:#00ff64;padding:3px 8px;border-radius:4px">💪 GYM ✓</span>' : ''}
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px">
+            <div style="color:var(--swim)">🏊 ${d.swimSerie}m serie · ${d.swim}m total</div>
+            <div style="color:var(--bike)">🚴 ${d.bikeKm}km · ${d.bikeTime}min</div>
+            <div style="color:var(--run)">🏃 ${d.runTime}min · ${d.runPace ? d.runPace + \`'/km\` : '-'}</div>
+          </div>
+          ${d.fc ? `<div style="font-size:11px;color:var(--muted);margin-top:6px">❤️ FC reposo: ${d.fc} bpm</div>` : ''}
+          ${d.nota ? `<div style="font-size:12px;color:var(--muted);margin-top:8px;font-style:italic">"${d.nota}"</div>` : ''}
+        </div>
+      `).join('')}
+    `;
+  }
+
+  // Init
+  renderProgreso();
 </script>
 </body>
 </html>
